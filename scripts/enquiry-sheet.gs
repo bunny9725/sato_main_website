@@ -1,8 +1,11 @@
 /**
- * Bound to the Google Sheet "SATO Franchise Enquiry". The website posts each new enquiry here.
+ * Writes to the Google Sheet "SATO Franchise Enquiry". The website posts each new enquiry here.
+ * Set SHEET_ID to the id in the sheet's link.
  * Deploy > New deployment > Web app, execute as "Me", access "Anyone".
  * Put the /exec link in Vercel as ENQUIRY_SHEET_URL and keep it private: whoever has it can add rows.
  */
+const SHEET_ID = 'SHEET_ID_HERE';
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
@@ -12,7 +15,7 @@ function doPost(e) {
     const when = new Date(d.createdAt);
     if (!id || isNaN(when)) return reply({ ok: false });
 
-    const sheet = SpreadsheetApp.getActive().getSheetByName('Enquiries');
+    const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Enquiries');
     const last = sheet.getLastRow();
     const old = last > 1 ? sheet.getRange(2, 1, last - 1, 4).getValues() : [];
     if (old.some((r) => Number(r[0]) === id)) return reply({ ok: true });
