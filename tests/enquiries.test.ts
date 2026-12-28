@@ -1,7 +1,13 @@
 import { readFileSync } from "node:fs";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+
+const tasks: Promise<unknown>[] = [];
+vi.mock("next/server", () => ({ after: (fn: () => Promise<unknown>) => tasks.push(fn()) }));
 
 process.loadEnvFile();
+process.env.ENQUIRY_SHEET_URL = "https://sheet.test/exec";
+const sheet = vi.fn(async (_url: string, _init: RequestInit) => new Response('{"ok":true}'));
+vi.stubGlobal("fetch", sheet);
 const { POST } = await import("../app/api/enquiries/route");
 const { pool } = await import("../lib/db");
 
@@ -21,6 +27,19 @@ describe("POST /api/enquiries", () => {
     const res = await post({ name: "  Asha Rao ", phone: "+91 98765-43210", city: ` ${TAG} ` });
     expect(res.status).toBe(201);
     expect(await rows()).toEqual([{ name: "Asha Rao", phone: "+91 98765-43210", city: TAG }]);
+  });
+
+  it("copies the saved enquiry to the sheet, and still succeeds when the sheet is down", async () => {
+    sheet.mockClear();
+    sheet.mockRejectedValueOnce(new Error("down"));
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const res = await post({ name: "Dev", phone: "9876543211", city: `${TAG}-sheet` });
+    await Promise.all(tasks);
+    expect(res.status).toBe(201);
+    expect(JSON.parse(sheet.mock.calls[0][1].body as string)).toMatchObject({
+      id: expect.any(Number), createdAt: expect.stringMatching(/Z$/), name: "Dev", phone: "9876543211", city: `${TAG}-sheet`,
+    });
+    expect(log).toHaveBeenCalledOnce();
   });
 
   it.each([

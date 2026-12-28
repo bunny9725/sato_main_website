@@ -11,16 +11,20 @@ type Enquiry = { name: string; phone: string; city: string };
 export default function FranchiseContact() {
   const [sent, setSent] = useState<Enquiry | null>(null);
   const [failed, setFailed] = useState(false);
+  const [sending, setSending] = useState(false);
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (sending) return;
     const data = Object.fromEntries(new FormData(e.currentTarget)) as Enquiry;
     setFailed(false);
+    setSending(true);
     const res = await fetch("/api/enquiries", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     }).catch(() => null);
+    setSending(false);
     if (res?.ok) setSent(data);
     else setFailed(true);
   };
@@ -41,8 +45,8 @@ export default function FranchiseContact() {
           <span>City</span>
           <input name="city" required autoComplete="address-level2" />
         </label>
-        <button type="submit" className="pill">
-          Submit
+        <button type="submit" className="pill" disabled={sending}>
+          {sending ? "Sending…" : "Submit"}
         </button>
         {failed && <p role="alert">Couldn&apos;t send your enquiry. Please try again.</p>}
       </form>
