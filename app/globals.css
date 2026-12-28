@@ -390,6 +390,8 @@ a:hover { color: var(--red); }
 .circle .split, .franchise .split { gap: clamp(40px, 5vw, 88px); }
 .circle-copy { align-items: flex-start; max-width: 520px; }
 .circle .eyebrow-jp, .circle .h2, .circle .body { color: var(--white); }
+.circle .pill { background: var(--white); color: var(--ink); margin-top: 8px; }
+.circle .pill:hover { background: var(--ink); color: var(--white); }
 .perks { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: clamp(10px, 1.2vw, 14px); width: 100%; }
 .perk {
   background: var(--white); color: var(--ink); border-radius: 16px;

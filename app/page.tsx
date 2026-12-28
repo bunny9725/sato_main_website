@@ -5,7 +5,7 @@ import MotionController from "@/components/MotionController";
 import Nav from "@/components/Nav";
 import Placeholder from "@/components/Placeholder";
 import RamenCarousel from "@/components/RamenCarousel";
-import { contact, directionsUrl, dishCards, displayAddr, telHref, dishes, instagramUrl, outlets, perks, reels } from "@/lib/content";
+import { contact, directionsUrl, dishCards, displayAddr, telHref, dishes, instagramUrl, outlets, perks, redCircleUrl, reels } from "@/lib/content";
 
 const Chevron = ({ size, width = 2 }: { size: number; width?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round">
@@ -175,8 +175,11 @@ export default function Home() {
               Red Circle.
             </h2>
             <p data-r="" className="body" style={{ maxWidth: "40ch" }}>
-              Red Circle members unlock SATO&apos;s secret menu, and taste every new launch before anyone else. Launching soon.
+              Red Circle members unlock SATO&apos;s secret menu, and taste every new launch before anyone else.
             </p>
+            <a data-r="" href={redCircleUrl} target="_blank" rel="noreferrer" className="pill">
+              Join now
+            </a>
           </div>
           <div className="perks">
             {perks.map((p) => (
