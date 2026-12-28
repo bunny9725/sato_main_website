@@ -92,6 +92,9 @@ export const outlets: Outlet[] = [
   },
 ];
 
+// Buy page of the SATO Red Circle membership (Reelo > Membership > Promotions > Custom links, link "Website").
+export const redCircleUrl = "https://l.reelo.io/website";
+
 export const perks = [
   { jp: "秘", k: "Secret menu", v: "Taste bowls that never make the menu." },
   { jp: "初", k: "First taste", v: "Try every new launch before anyone else." },
