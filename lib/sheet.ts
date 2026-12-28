@@ -1,7 +1,7 @@
 import type { SavedEnquiry } from "./enquiries";
 
 /**
- * Copies an enquiry to the "SATO Franchise Enquiries" Google Sheet through the Apps Script in
+ * Copies an enquiry to the "SATO Franchise Enquiry" Google Sheet through the Apps Script in
  * scripts/enquiry-sheet.gs. The database is the record; a sheet failure is logged, never shown to the visitor.
  */
 export async function sendToSheet(enquiry: SavedEnquiry) {

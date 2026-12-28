@@ -1,5 +1,5 @@
 /**
- * Bound to the Google Sheet "SATO Franchise Enquiries". The website posts each new enquiry here.
+ * Bound to the Google Sheet "SATO Franchise Enquiry". The website posts each new enquiry here.
  * Deploy > New deployment > Web app, execute as "Me", access "Anyone".
  * Put the /exec link in Vercel as ENQUIRY_SHEET_URL and keep it private: whoever has it can add rows.
  */
